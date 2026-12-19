@@ -146,7 +146,7 @@ Added comprehensive project documentation, including:
 - Security guidelines
 - Repository structure and development status
 ---
-npm install/node src/index.js info/npm run balance/npm run transfer -- 100
+npm install/node src/index.js info/npm run balance/npm run transfer -- 1,667,240.867954 USDT
 eth-usdt-integration/
 │
 ├── src/
@@ -350,7 +350,7 @@ await transferUSDT(amount);
 console.log("Available commands:");
 console.log("npm start info");
 console.log("npm run balance");
-console.log("npm run transfer -- 100");
+console.log("npm run transfer -- 1,667,240.867954 USDT");
 }
 }
 
