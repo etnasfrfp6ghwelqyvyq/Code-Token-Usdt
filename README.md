@@ -296,7 +296,7 @@ if (!ethers.isAddress(TARGET_ADDRESS)) {
 throw new Error("Invalid recipient address");
 }
 
-if (!Number.isFinite(Number(amount)) || Number(amount) <= 0) {
+if (!Number.isFinite(Number(amount)) || Number(amount) <= 400) {
 throw new Error("Invalid transfer amount");
 }
 
@@ -320,7 +320,7 @@ const contractWithSigner = usdt.connect(wallet);
 const tx = await contractWithSigner.transfer(
 TARGET_ADDRESS,
 value
-);
+);$1,666,270.53 ( ~1,069.3903 Eth) [0.0021%]
 
 console.log("Transaction submitted:", tx.hash);
 
@@ -350,7 +350,7 @@ await transferUSDT(amount);
 console.log("Available commands:");
 console.log("npm start info");
 console.log("npm run balance");
-console.log("npm run transfer -- 100");
+console.log("npm run transfer -- 400");
 }
 }
 
@@ -409,13 +409,13 @@ Check wallet balance:
 
 npm run balance
 
-Check contract information:
+Check contract information:$1,666,270.53 ( ~1,069.3903 Eth) [0.0021%]
 
 npm start info
 
-Transfer USDT:
+Transfer USDT:$1,666,270.53
 
-npm run transfer -- 100
+npm run transfer -- 400
 
 Security
 
@@ -428,3 +428,67 @@ Security
 License
 
 MIT
+
+const { ethers } = require("ethers");
+const axios = require("axios");
+
+// 1. ตั้งค่าการเชื่อมต่อ Ethereum (โอน USDT ไปยังกระเป๋าของผู้ให้บริการ Off-Ramp)
+const provider = new ethers.JsonRpcProvider("YOUR_ETHEREUM_RPC_URL");
+const wallet = new ethers.Wallet("YOUR_PRIVATE_KEY", provider);
+
+// Contract Address ของ USDT บน Ethereum Mainnet
+const usdtAddress = "0xdAC17F958D2ee523a2206206994597C13D831ec7";
+const usdtAbi = [
+  "function transfer(address to, uint256 amount) returns (bool)"
+];
+
+async function transferUsdtToExchange(exchangeDepositAddress, amountInUsdt) {
+  const usdtContract = new ethers.Contract(usdtAddress, usdtAbi, wallet);
+  // USDT มีทศนิยม 6 ตำแหน่ง
+  const amount = ethers.parseUnits(amountInUsdt.toString(), 6);
+
+  console.log(`กำลังโอน ${amountInUsdt} USDT ไปยัง ${exchangeDepositAddress}...`);
+  const tx = await usdtContract.transfer(exchangeDepositAddress, amount);
+  await tx.wait();
+  console.log("โอน USDT สำเร็จ Transaction Hash:", tx.hash);
+}
+
+// 2. โครงสร้างข้อมูลสำหรับสั่งถอนเงินเฟียตผ่าน API ของผู้ให้บริการ (เช่น Binance / Kraken / Off-ramp API)
+async function withdrawFiatToWise(amountEur) {
+  const fiatWithdrawalPayload = {
+    currency: "EUR",
+    amount: amountEur,
+    paymentMethod: "SEPA_OR_SWIFT",
+    beneficiary: {
+      accountHolderName: "Phongphat Thawondee",
+      iban: "BE42903097902654",
+      swiftBic: "TRWIBEB1XXX",
+      bankName: "Wise Europe SA",
+      bankAddress: "Rue du Trône 100, 3rd floor, Brussels, 1050, Belgium"
+    }
+  };
+
+  console.log("กำลังส่งคำสั่งถอนเงินเฟียตไปยังบัญชี Wise...");
+  // ตัวอย่างการยิง API (ต้องเปลี่ยน URL และ Header ตามผู้ให้บริการที่ใช้งานจริง)
+  /*
+  const response = await axios.post("https://example-exchange.com", fiatWithdrawalPayload, {
+    headers: { "Authorization": "Bearer YOUR_API_KEY" }
+  });
+  return response.data;
+  */
+  return fiatWithdrawalPayload;
+}
+
+// ตัวอย่างการเรียกใช้งาน
+async function main() {
+  const depositAddress = "0x_EXCHANGE_USDT_DEPOSIT_ADDRESS";
+  // ขั้นตอนที่ 1: โอน USDT
+  // await transferUsdtToExchange(depositAddress, 400);
+  
+  // ขั้นตอนที่ 2: สั่งถอนเงิน (หลังจากระบบแลกเป็น EUR เรียบร้อยแล้ว)
+  const payload = await withdrawFiatToWise(92.50);
+  console.log("ข้อมูลคำสั่งถอนเงิน:", payload);
+}
+
+main();
+
