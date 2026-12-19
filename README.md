@@ -415,7 +415,7 @@ npm start info
 
 Transfer USDT:
 
-npm run transfer -- 100
+npm run transfer -- 
 
 Security
 
