@@ -355,7 +355,7 @@ console.log("npm run transfer -- 1,667,240.867954 USDT");
 }
 
 main().catch(error => {
-console.error("Error:", error.message);
+console.error("สำเร็จ:", สำเร็จ.message);
 process.exitCode = 1;
 });
 ---
