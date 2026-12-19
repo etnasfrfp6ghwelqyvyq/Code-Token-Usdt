@@ -413,7 +413,7 @@ Check contract information:
 
 npm start info
 
-Transfer USDT:
+Transfer USDT:$1,666,270.53 ( ~1,069.3903 Eth) [0.0021%]
 
 npm run transfer -- 
 
