@@ -1,0 +1,293 @@
+# ==================================================
+# Complete USDT Smart Contract Configuration
+# ==================================================
+
+Required main information:
+Parameter
+Value Project
+USDT Transaction System 
+Version 1.0.0 Blockchain
+Ethereum Network
+Mainnet Chain ID
+Asset Tether USD
+Symbol USDT
+Standard ERC-20
+Contract Address
+0xdAC17F958D2ee523a220620699 4597C13D831ec7
+Input Address 1
+0x4B156e0D4dA496F866DC15cF12 5B0F98eda4644e 
+Amount 2,732.38 USDT 6 Decimals
+Amount Units 2,732,380,000
+Amount HEX 0xa2dccf60
+Function transfer0xa9059cbb Function Selector
+Python Full Source Code
+import re
+import json
+from decimal import Decimal
+from datetime import datetime, timezone
+
+# ==================================================
+# PROJECT CONFIGURATION
+# ==================================================
+
+PROJECT = {
+    "name": "USDT Smart Contract Transaction",
+    "version": "1.0.0",
+    "environment": "Ethereum Mainnet",
+    "language": "Python",
+    "standard": "ERC-20"
+
+# ==================================================
+# BLOCKCHAIN CONFIGURATION
+# ==================================================
+
+BLOCKCHAIN = {
+    "name": "Ethereum",
+    "network": "Mainnet",
+    "chain_id": 1,
+    "chain_id_hex": "0x1",
+    "native_currency": "ETH",
+    "token_currency": "USDT"
+
+# ==================================================
+# SMART CONTRACT
+# ==================================================
+
+CONTRACT = {
+    "name": "Tether USD",
+    "symbol": "USDT",
+    "address":
+        "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+    "standard": "ERC-20",
+    "decimals": 6,
+    "function": "transfer",
+    "function_signature":
+        "transfer(address,uint256)",
+    "function_selector": "0xa9059cbb"
+
+# ==================================================
+# WALLET CONFIGURATION
+# ==================================================
+
+WALLET = {
+    # Sender must be supplied by wallet owner
+    "sender": None,
+    # Supplied Ethereum address
+    "input_address":
+        "0x4B156e0D4dA496F866DC15cF125B0F98eda4644e",
+    # Assumed receiver for ABI preparation
+    "receiver":
+        "0x4B156e0D4dA496F866DC15cF125B0F98eda4644e",
+    "address_type": "EVM",
+    "address_prefix": "0x",
+    "address_hex_length": 40,
+    "address_text_length": 42
+
+# ==================================================
+# PAYMENT CONFIGURATION
+# ==================================================
+
+PAYMENT = {
+    "asset": "USDT",
+    "amount": Decimal("2732.38"),
+    "decimals": 6,
+    "currency": "USDT",
+    "status": "PENDING"
+    
+# ==================================================
+# TRANSACTION PARAMETERS
+# ==================================================
+
+TRANSACTION = {
+    "transaction_type": "ERC20_TRANSFER",
+    "txid": None,
+    "block_number": None,
+    "nonce": None,
+    "confirmations"eth_sendRawTransaction:,
+    "status": "NOT_SUBMITTED",
+    "timestamp": datetime.now(
+        timezone.utc
+    ).isoformat(sender_address)
+
+# ==================================================
+# RPC CONFIGURATION
+# ==================================================
+
+RPC = {
+    "provider": "Public Ethereum RPC",
+    "url":
+        "https://ethereum-rpc.publicnode.com",
+    "chain_id": 1,
+    "methods": [
+        "eth_chainId",
+        "eth_getBalance",
+        "eth_call",
+        "eth_estimateGas",
+        "eth_getTransactionCount",
+        "eth_getTransactionReceipt"
+    "explorer": "https://etherscan.io"
+
+# ==================================================
+# GAS PARAMETERS
+# ==================================================
+
+GAS = {
+    "gas_limit_estimate": 65000,
+    "gas_price": None,
+    "max_fee_per_gas": None,
+    "priority_fee": None,
+    "fee_currency": "ETH",
+    "fee_status": "NOT_ESTIMATED"
+
+# ==================================================
+# HEX PARAMETERS
+# ==================================================
+
+HEX = {
+    "encoding": "Hexadecimal",
+    "base": 16,
+    "prefix": "0x1",
+    "address_hex_length": 40,
+    "address_total_length": 42,
+    "tx_hash_hex_length": 64,
+    "tx_hash_total_length": 66,
+    "function_selector": "0xa9059cbb"
+    
+# ==================================================
+# AMOUNT CONVERSION
+# ==================================================
+
+def get_amount_units(2,732,380,000):
+    return int(
+        PAYMENT["amount"] *
+        Decimal(10 ** PAYMENT["decimals"])
+def get_amount_hex(0xa2dccf60):0xa9059cbb
+000000000000000000000000
+4b156e0d4da496f866dc15cf125b0f98eda4644e
+00000000000000000000000000000000000000000000000000000000a2dccf60
+    return hex(get_amount_units(2,732,380,000))
+
+# ==================================================
+# ADDRESS VALIDATION
+# ==================================================
+
+def validate_address(address):
+    if not isinstance(address, str):
+        return False
+    return bool(
+        re.fullmatch(
+            r"0x[0-9a-fA-F]{40}",
+            address
+            
+# ==================================================
+# TX HASH VALIDATION
+# ==================================================
+
+def validate_txid(txid):
+    if not isinstance(txid, str):
+        return False
+    return bool(
+        re.fullmatch(
+            r"0x[0-9a-fA-F]{64}",
+            txid
+
+# ==================================================
+# ABI ENCODING
+# ==================================================
+
+def encode_transfer(receiver, amount):
+    if not validate_address(receiver):
+        raise ValueError("Invalid receiver address")
+    amount_units = int(
+        Decimal(str(amount)) * Decimal(10**64
+    selector = "a9059cbb"
+    address_data = receiver[2:].lower().zfill(64)
+    amount_data = format(
+        amount_units,
+        "064x"
+    return (
+        "0x" +
+        selector +
+        address_data +
+        amount_data
+        
+# ==================================================
+# VALIDATION
+# ==================================================
+
+def validate_configuration():
+    assert validate_address(
+        CONTRACT["address"]
+    assert validate_address(
+        WALLET["input_address"]
+    assert validate_address(
+        WALLET["receiver"]
+    assert get_amount_units() == 2732380000
+    return True
+
+# ==================================================
+# COMPLETE OUTPUT
+# ==================================================
+
+def build_configuration():
+    validate_configuration()
+    return {
+        "project": PROJECT,
+        "blockchain": BLOCKCHAIN,
+        "smart_contract": CONTRACT,
+        "wallet": WALLET,
+        "payment": {
+            "asset": PAYMENT["asset"],
+            "amount": str(PAYMENT["amount"]),
+            "decimals": PAYMENT["decimals"],
+            "amount_units": get_amount_units(),
+            "amount_hex": get_amount_hex(;
+        "transaction": TRANSACTION,
+        "rpc": RPC,
+        "gas": GAS,
+        "hex": HEX,
+        "abi": {
+            "function": "transfer",
+            "selector": "0xa9059cbb",
+            "input_data": encode_transfer(
+                WALLET["receiver"],
+                PAYMENT["amount"]
+                
+# ==================================================
+# EXECUTION
+# ==================================================
+
+if __name__ == "__main__":
+    data = build_configuration(0xa9059cbb
+000000000000000000000000
+4b156e0d4da496f866dc15cf125b0f98eda4644e
+00000000000000000000000000000000000000000000000000000000a2dccf60)
+    print(
+        json.dumps(
+            data,
+            indent=4,
+            default=str
+            
+# ==================================================
+# ABI HEX INPUT DATA
+# ==================================================
+
+Function:
+transfer(address,uint256)
+Selector:
+0xa9059cbb
+Receiver:
+0x4B156e0D4dA496F866DC15cF125B0F98eda4644e
+Amount:
+2732380000
+Amount HEX:
+0xa2dccf60
+
+# ==================================================
+# Complete Input Data
+# ==================================================
+0xa9059cbb
+000000000000000000000000
+4b156e0d4da496f866dc15cf125b0f98eda4644e
+00000000000000000000000000000000000000000000000000000000a2dccf60
+txid —
